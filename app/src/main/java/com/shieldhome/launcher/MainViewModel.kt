@@ -62,10 +62,12 @@ class MainViewModel : ViewModel() {
                 upNextItems.clear()
                 upNextItems.addAll(MovieRepository.getUpNext())
                 
-                // Set default selected item
-                val trending = MovieRepository.getTrendingMovies()
-                if (selectedMediaItem == null && trending.isNotEmpty()) {
-                    selectedMediaItem = trending.first()
+                // Set default selected item to first trending movie
+                if (selectedMediaItem == null) {
+                    val trending = MovieRepository.getTrendingMovies()
+                    if (trending.isNotEmpty()) {
+                        selectedMediaItem = trending.first()
+                    }
                 }
 
                 refreshFavorites()
@@ -130,13 +132,18 @@ class MainViewModel : ViewModel() {
             if (intent != null) {
                 intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                 context.startActivity(intent)
+            } else {
+                Toast.makeText(context, "App not found", Toast.LENGTH_SHORT).show()
             }
         } catch (e: Exception) {
             e.printStackTrace()
+            Toast.makeText(context, "Failed to launch app", Toast.LENGTH_SHORT).show()
         }
     }
 
     fun playMedia(context: Context, item: MediaItem) {
-        Toast.makeText(context, "Playing: ${item.title}", Toast.LENGTH_SHORT).show()
+        Toast.makeText(context, "Playing: ${item.title}", Toast.LENGTH_LONG).show()
+        // This is where you'd integrate with a real video player (Exoplayer, etc.)
+        // For now, it just shows a toast confirmation
     }
 }
