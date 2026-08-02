@@ -21,7 +21,15 @@ fun HeroBanner(
     onWatchNowClick: (MediaItem) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    if (item == null) return
+    if (item == null) {
+        Box(
+            modifier = modifier
+                .fillMaxWidth()
+                .height(440.dp)
+                .background(Color.DarkGray)
+        )
+        return
+    }
 
     Box(
         modifier = modifier
@@ -64,17 +72,18 @@ fun HeroBanner(
                     fontWeight = FontWeight.Bold
                 )
             }
-            
+
             Text(
                 text = item.title,
                 style = MaterialTheme.typography.displayMedium,
                 color = Color.White,
                 fontWeight = FontWeight.Bold
             )
-            
+
             Row(
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
-                verticalAlignment = Alignment.CenterVertically
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier.padding(top = 8.dp)
             ) {
                 // Quality Badge
                 Box(
@@ -89,25 +98,55 @@ fun HeroBanner(
                     )
                 }
 
+                if (item.year.isNotEmpty()) {
+                    Text(
+                        text = item.year,
+                        style = MaterialTheme.typography.labelLarge,
+                        color = Color.White.copy(alpha = 0.7f)
+                    )
+                }
+
+                if (item.duration.isNotEmpty()) {
+                    Text(
+                        text = "•",
+                        style = MaterialTheme.typography.labelLarge,
+                        color = Color.White.copy(alpha = 0.7f)
+                    )
+                    Text(
+                        text = item.duration,
+                        style = MaterialTheme.typography.labelLarge,
+                        color = Color.White.copy(alpha = 0.7f)
+                    )
+                }
+
+                if (item.rating.isNotEmpty()) {
+                    Text(
+                        text = "•",
+                        style = MaterialTheme.typography.labelLarge,
+                        color = Color.White.copy(alpha = 0.7f)
+                    )
+                    Text(
+                        text = "${item.rating}★",
+                        style = MaterialTheme.typography.labelLarge,
+                        color = Color.White.copy(alpha = 0.7f)
+                    )
+                }
+            }
+
+            if (item.description.isNotEmpty()) {
+                Spacer(modifier = Modifier.height(12.dp))
+
                 Text(
-                    text = "${item.year} • ${item.duration} • ${item.rating} ★",
-                    style = MaterialTheme.typography.labelLarge,
-                    color = Color.White.copy(alpha = 0.7f)
+                    text = item.description,
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = Color.White.copy(alpha = 0.9f),
+                    maxLines = 3,
+                    modifier = Modifier.width(800.dp)
                 )
             }
 
-            Spacer(modifier = Modifier.height(12.dp))
-
-            Text(
-                text = item.description,
-                style = MaterialTheme.typography.bodyLarge,
-                color = Color.White.copy(alpha = 0.9f),
-                maxLines = 3,
-                modifier = Modifier.width(800.dp)
-            )
-            
             Spacer(modifier = Modifier.height(24.dp))
-            
+
             Button(
                 onClick = { onWatchNowClick(item) },
                 colors = ButtonDefaults.colors(
