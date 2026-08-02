@@ -1,9 +1,9 @@
 package com.shieldhome.launcher.ui.components
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.border
 import androidx.tv.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -49,7 +49,21 @@ fun PosterCard(
         ),
         interactionSource = interactionSource
     ) {
-        Box(modifier = Modifier.fillMaxSize()) {
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .then(
+                    if (isFocused) {
+                        Modifier.border(
+                            width = 3.dp,
+                            color = MaterialTheme.colorScheme.primary,
+                            shape = MaterialTheme.shapes.medium
+                        )
+                    } else {
+                        Modifier
+                    }
+                )
+        ) {
             AsyncImage(
                 model = item.posterUrl,
                 contentDescription = item.title,
@@ -99,32 +113,6 @@ fun PosterCard(
                     }
                 }
             }
-
-            // Focus indicator ring
-            if (isFocused) {
-                Box(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .border(
-                            width = 3.dp,
-                            color = MaterialTheme.colorScheme.primary
-                        )
-                )
-            }
         }
     }
-}
-
-@Composable
-fun Box.border(width: androidx.compose.ui.unit.Dp, color: Color) {
-    Box(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(
-                brush = Brush.stroke(
-                    width = width,
-                    brush = Brush.verticalGradient(listOf(color, color))
-                )
-            )
-    )
 }
